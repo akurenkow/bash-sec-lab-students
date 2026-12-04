@@ -1,0 +1,10 @@
+Active Internet connections (servers and established)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program name
+tcp        0      0 0.0.0.0:22              0.0.0.0:*               LISTEN      812/sshd
+tcp        0      0 0.0.0.0:80              0.0.0.0:*               LISTEN      900/nginx
+tcp        0      0 127.0.0.1:3306          0.0.0.0:*               LISTEN      1050/mysqld
+tcp        0      0 10.0.0.5:22             192.168.1.22:50112      ESTABLISHED 4490/sshd: admin
+tcp        0      0 10.0.0.5:22             103.75.190.28:52210     ESTABLISHED 4712/sshd: support
+tcp        0      0 10.0.0.5:43114          203.0.113.50:4444       ESTABLISHED 5123/bash
+tcp        0      0 10.0.0.5:51102          203.0.113.50:8080       TIME_WAIT   -
+tcp6       0      0 :::22                   :::*                    LISTEN      812/sshd
