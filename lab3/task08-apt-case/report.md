@@ -69,8 +69,9 @@
 
 Выполняйте команды из каталога с логами (`data3` для исходного набора). В отчёте указаны имена файлов и номера строк. Команды выводят метаданные запросов и признаки из истории без содержимого HTTP-параметров и паролей.
 
+### Веб-разведка, SQL-инъекция и веб-шелл
+
 ```bash
-# Веб-разведка, SQLi, загрузка, веб-шелл и подсчёт всех запросов.
 for file in access.log access.log.1 access.log.2.gz; do
     if [[ $file == *.gz ]]; then gzip -cd -- "$file"; else cat -- "$file"; fi |
         awk -v file="$file" '
@@ -83,16 +84,27 @@ for file in access.log access.log.1 access.log.2.gz; do
             }
             END {print file ":", NR, "запросов"}'
 done
+```
 
-# SSH-входы и число отказов по каждому адресу.
+### SSH-входы и отказы по IP
+
+```bash
 awk '/sshd\[[0-9]+\]: (Accepted|Failed password)/ {
          if ($6 == "Accepted") print FILENAME ":" FNR, $0
          else for (i = 7; i < NF; i++) if ($i == "from") failed[$(i+1)]++
      }
      END {for (ip in failed) print ip, failed[ip], "отказов"}' auth.log
+```
 
-# Снимок соединений и число записей, интервалы и объём по каждому адресу назначения.
+### Снимок сетевых соединений
+
+```bash
 awk '$4 ~ /^10\.0\.0\.5:/ && ($4 ~ /:22$/ || $5 ~ /:(4444|8080)$/) {print FILENAME ":" FNR, $0}' netstat.txt
+```
+
+### Интервалы маячка и объём исходящего трафика
+
+```bash
 TZ=UTC0 awk -v src=10.0.0.5 '
     BEGIN {split("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec", names); for (i in names) month[names[i]] = i}
     {
@@ -114,8 +126,11 @@ TZ=UTC0 awk -v src=10.0.0.5 '
         }
     }
     END {for (dst in sum) printf "%s: %d записей, %d байт (%.2f КиБ)\n", dst, packets[dst], sum[dst], sum[dst]/1024}' firewall.log
+```
 
-# Признаки закрепления, архивирования, передачи и очистки истории.
+### Закрепление, архивирование, передача и очистка истории
+
+```bash
 awk '/useradd|chpasswd|usermod|authorized_keys|crontab -|\/etc\/shadow|\.cache\.tar\.gz|\/var\/log\/auth\.log|history -c/ {
     printf "%s:%d", FILENAME, FNR
     for (i = 1; i <= NF; i++)
